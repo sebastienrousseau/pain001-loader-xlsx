@@ -27,6 +27,9 @@ misbehaving — but it is a safety net, not the versioning rule. See
   Dependabot #78. The requirement inputs raise their floor to it, and
   the hashed sets were regenerated with `uv pip compile` so their
   platform markers stay universal.
+- CI actions: github/codeql-action 4.39.5, sigstore/cosign-installer
+  4.1.4 and anchore/sbom-action 0.24.4, in place of Dependabot #79.
+  Every action stays pinned by commit SHA.
 
 ## [0.0.91] - 2026-11-25
 
