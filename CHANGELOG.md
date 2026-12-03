@@ -21,6 +21,13 @@ misbehaving — but it is a safety net, not the versioning rule. See
 
 ## [Unreleased]
 
+### Changed
+
+- certifi 2026.11.20 in the audit, build and docs sets, in place of
+  Dependabot #78. The requirement inputs raise their floor to it, and
+  the hashed sets were regenerated with `uv pip compile` so their
+  platform markers stay universal.
+
 ## [0.0.91] - 2026-11-25
 
 ### Changed
