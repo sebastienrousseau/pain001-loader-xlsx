@@ -5,7 +5,7 @@ description = "Read flat-record payment data from Excel .xlsx files for pain001.
 readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0 OR MIT"
-authors = [{ name = "Sebastien Rousseau", email = "sebastian.rousseau@gmail.com" }]
+authors = [{ name = "Sebastien Rousseau", email = "sebastienrousseau@users.noreply.github.com" }]
 keywords = ["iso20022", "pain001", "sepa", "xlsx", "excel", "plugin"]
 classifiers = [
     "Development Status :: 3 - Alpha",
