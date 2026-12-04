@@ -1,8 +1,8 @@
-# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastian.rousseau@gmail.com>
+# SPDX-FileCopyrightText: 2026 Sebastien Rousseau <sebastienrousseau@users.noreply.github.com>
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # The runtime dependency tree alone, hash-pinned: the release SBOM and
 # CodeQL install it, then this package with --no-deps on top, so both see
 # exactly what a user's install resolves today.
 # Regenerate with: make pip-compile
-pain001>=0.0.92,<1
+pain001>=0.0.93,<1
 openpyxl>=3.1,<4
