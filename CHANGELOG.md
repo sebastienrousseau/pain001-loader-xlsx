@@ -21,7 +21,16 @@ misbehaving — but it is a safety net, not the versioning rule. See
 
 ## [Unreleased]
 
-## [0.0.94] - Unreleased
+## [0.0.94] - 2026-12-05
+
+### Changed
+
+- Release 0.0.94 in lockstep with the pain001 suite; the loader is
+  unchanged.
+- Requires pain001 0.0.94, the suite version this release ships in
+  lockstep with. Suite Consistency pins the core's ecosystem check at
+  `ab0d84c`, the pain001 0.0.94 release.
+- The hash-pinned sets move pain001 to 0.0.94; nothing else moves.
 
 ## [0.0.93] - 2026-12-04
 
