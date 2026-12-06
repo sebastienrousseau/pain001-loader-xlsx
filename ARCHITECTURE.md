@@ -36,7 +36,7 @@ payments.xlsx -o out/` needs no configuration.
 | **Tests** | `tests/` | Loading, streaming, the guard, malformed workbooks, examples, the suite conformance file |
 | **Examples** | `examples/` | Runnable scripts, executed by the tests |
 | **Benchmarks** | `benches/` | Load throughput, scaling and memory guards |
-| **Suite** | `scripts/check_suite_consistency.py`, `tests/test_suite_conformance.py` | The shared checks every suite member carries |
+| **Suite** | `scripts/check_suite_consistency.py`, `tests/test_suite_conformance.py`, `tests/test_suite_conformance_tooling.py` | The shared checks every suite member carries |
 
 ## Key design decisions
 
