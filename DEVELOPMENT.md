@@ -82,7 +82,8 @@ tests/
   test_fuzz.py                   replays fuzz/corpus without Atheris
   test_benchmarks.py             scaling and memory guards (pytest-benchmark)
   test_check_*.py, test_release_notes.py   the gate and release scripts
-  test_suite_conformance.py      family-wide rules; vendored, byte-identical, do not edit
+  test_suite_conformance*.py     family-wide rules; vendored, byte-identical, from
+                                 code-portfolio-compliance; edited there only
 examples/                        numbered, self-checking scripts
 benches/                         throughput as workbooks grow
 fuzz/                            Atheris harness and its regression corpus

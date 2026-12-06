@@ -35,11 +35,13 @@ conventional-commit subjects with a body that says why.
 - `tests/test_examples.py` and `tests/test_readme.py`: every example and
   the README Quick Start run as written.
 - `tests/test_suite_conformance.py` and
-  `tests/test_suite_conformance_tooling.py`: shared across the suite.
-  **Do not edit them here.** They are generated from one canonical set,
-  and a local edit fails that file's `test_this_file_is_the_canonical_copy`
-  by design; the point
-  is that no repository can quietly weaken a shared gate.
+  `tests/test_suite_conformance_tooling.py`: shared across the suite
+  repositories. **Do not edit them here.** They are generated from
+  canonical copies in code-portfolio-compliance (`suite_conformance/`,
+  rolled out with `tools/suite_rollout.py`) and edited there only, and a
+  local edit fails that file's `test_this_file_is_the_canonical_copy` by
+  design; the point is that no repository can quietly weaken a shared
+  gate.
 
 [DEVELOPMENT.md](DEVELOPMENT.md#test-layout) lists the rest.
 
