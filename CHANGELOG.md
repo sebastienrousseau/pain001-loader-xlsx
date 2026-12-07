@@ -19,10 +19,18 @@ plugin built against a newer contract than its host raises rather than
 misbehaving — but it is a safety net, not the versioning rule. See
 `pain001.suite`, which a daily job checks against PyPI.
 
-## [Unreleased]
+## [0.0.96] - 2026-12-07
 
 ### Changed
 
+- Release 0.0.96 in lockstep with the pain001 suite; the loader reads
+  workbooks and emits records exactly as in 0.0.95.
+- Requires pain001 0.0.96, the suite version this release ships in
+  lockstep with. Suite Consistency pins the core's ecosystem check at
+  `54a865e`, the pain001 0.0.96 release.
+- Dependency updates from Dependabot #87 to #90: mutmut 3.10.0,
+  filelock 4.3.3 and soupsieve 4.1.4 in the hash-pinned development
+  sets, and two GitHub Actions in the docs-lint and release workflows.
 - The shared suite conformance file is split by theme into
   `tests/test_suite_conformance.py` (versioning, the coverage gate, the
   Python floor) and `tests/test_suite_conformance_tooling.py` (shipped
