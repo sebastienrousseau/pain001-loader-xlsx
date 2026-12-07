@@ -581,9 +581,9 @@ openpyxl==3.1.5 \
     --hash=sha256:5282c12b107bffeef825f4617dc029afaf41d0ea60823bbb665ef3079dc79de2 \
     --hash=sha256:cf0e3cf56142039133628b5acffe8ef0c12bc902d2aadd3e0fe5878dc08d1050
     # via -r requirements/runtime.in
-pain001==0.0.95 \
-    --hash=sha256:362c57926a89691541c8f4ba2eaa2b91a54a203f8ee9144cf299fa6faee5f236 \
-    --hash=sha256:45ca2dd6796b40a2f6bd9229d5f2ce4e6cd22c9255c1ff3827f9ad3ede4f05ec
+pain001==0.0.96 \
+    --hash=sha256:20fd4915193979fde613c9079dca001569adf89364765ddf26fa410bf98cc1a5 \
+    --hash=sha256:672e956c741f0260336f915b5de2795baef1174581da65df52879de488192099
     # via -r requirements/runtime.in
 pathspec==1.1.1 \
     --hash=sha256:17db5ecd524104a120e173814c90367a96a98d07c45b2e10c2f3919fff91bf5a \
