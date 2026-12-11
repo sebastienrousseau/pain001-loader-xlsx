@@ -8,16 +8,41 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 Every package in the
 [`pain001`](https://github.com/sebastienrousseau/pain001) suite ships
-the **same version number** — the core, `pain001-mcp`, `pain001-lsp`,
+the **same version number** - the core, `pain001-mcp`, `pain001-lsp`,
 `pain001-loader-xlsx` and `pain001-loader-mt101`. If the core is at
 `0.0.60` then so is this package, so there is no compatibility table to
 consult. Versions advance in `0.0.1` steps along the `0.0.x` line;
 `0.1.0` follows `0.0.999`.
 
-`PAIN001_API_VERSION` still guards the plugin contract at load time — a
+`PAIN001_API_VERSION` still guards the plugin contract at load time - a
 plugin built against a newer contract than its host raises rather than
-misbehaving — but it is a safety net, not the versioning rule. See
+misbehaving - but it is a safety net, not the versioning rule. See
 `pain001.suite`, which a daily job checks against PyPI.
+
+## [0.0.98] - 2026-12-11
+
+### Added
+
+- `scripts/verify_versions.py` (`make verify-versions`) and
+  `tests/test_verify_versions.py` checking every version restatement across
+  `pyproject.toml`, `pain001_loader_xlsx/__init__.py`, `CHANGELOG.md`,
+  `CITATION.cff`, `README.md`, `SECURITY.md`, `SUPPORT.md`, and
+  `releases/v0.0.98.md`, allowing `patch - 1` on pre-tag branches while
+  enforcing exact `pain001` core floor parity on `refs/tags/v*` builds.
+
+### Changed
+
+- Release 0.0.98 in lockstep with the pain001 suite; `XlsxLoader` workbook
+  reading, cell coercion guards and streaming behave identically to 0.0.97,
+  keeping `pain001 >= 0.0.97, < 1` until core 0.0.98 publishes on PyPI.
+- Upgraded `docs/readme-template.md` and `docs/readme-values.json` (and
+  regenerated `README.md`) to the canonical portfolio standard: dedicated
+  `pain001-loader-xlsx` logo, `demo-0.0.98.gif` preview, 14-component
+  ecosystem table, 6-row capabilities matrix, structured feature and
+  limitation lists, and linked author copyright footer.
+- Hardened `.clusterfuzzlite/build.sh` to load the source checkout via
+  `PYTHONPATH` atop hash-pinned `requirements/runtime.txt`, clearing OpenSSF
+  Scorecard `Pinned-Dependencies` alert #32.
 
 ## [0.0.97] - 2026-12-11
 
@@ -603,11 +628,11 @@ repository was missing.
   separates `load` from `load_streaming`: peak memory. At 10,000 rows,
   streaming and releasing each chunk peaks **4.5× lower** (1.96 MB
   against 8.73 MB) and stays roughly flat as the file grows. Time is
-  unchanged — openpyxl's parsing dominates both paths.
+  unchanged - openpyxl's parsing dominates both paths.
 - A third column, `materialised`, showing that
   `list(load_streaming(...))` costs exactly what `load()` costs. It is
   there because the first version of this benchmark measured streaming
-  that way and reported that streaming saves nothing — a wrong number
+  that way and reported that streaming saves nothing - a wrong number
   that looked plausible. Callers make the same mistake in real code: the
   saving comes from consuming a chunk and letting it go.
 - `docs/benchmarks.md`, `CONTRIBUTING.md`.
@@ -639,7 +664,7 @@ repository was missing.
   locally measured no coverage at all: the developer saw green and learned
   otherwise from the build.
 
-  The gate itself was never missing — CI has always run
+  The gate itself was never missing - CI has always run
   `--cov-fail-under=100`, so nothing could regress onto `main` unnoticed.
   What was missing was the local half of it.
 
@@ -669,22 +694,22 @@ the run, locally as well as in CI.
 
   Streaming should also cost roughly what a full load costs, and does:
   0.94x, 1.13x and 1.25x across chunk sizes. The guard is against
-  chunking becoming expensive in its own right — re-opening the workbook
-  per chunk, say — which would keep every row correct and leave the
+  chunking becoming expensive in its own right - re-opening the workbook
+  per chunk, say - which would keep every row correct and leave the
   memory assertion passing while making the API pointless for the large
   files it exists for.
 
   `to_text` runs once per cell, so it scales with the sheet rather than
   the row count: ~1.67us per cell, roughly 30ms of a ~156ms 2000-row
-  load. Not dominant — openpyxl's parsing is — but the largest piece
+  load. Not dominant - openpyxl's parsing is - but the largest piece
   this package owns.
 
 ## [0.0.61] - 2026-08-20
 
 Suite release with `pain001` 0.0.61. No change in this package.
 
-The core's 0.0.61 is a performance release — libxml2 XSD validation and
-a fix for quadratic CSV diagnostics — and neither touches this loader,
+The core's 0.0.61 is a performance release - libxml2 XSD validation and
+a fix for quadratic CSV diagnostics - and neither touches this loader,
 which reads spreadsheets and goes through neither path. The version
 moves because every member of the suite ships the same number.
 
@@ -698,7 +723,7 @@ temporal cells refused. See the 0.0.60 entry below for the detail.
 
 Joins the suite's version line. The previous number said this package
 "targets the `0.0.X` release of `pain001`" while `0.0.54` required
-`pain001>=0.0.56` — a version claiming to belong to a release it
+`pain001>=0.0.56` - a version claiming to belong to a release it
 predates.
 
 An earlier draft resolved that by moving to `0.1.0` and declaring the
@@ -712,7 +737,7 @@ every other member, and carries the breaking change below.
 - **Cell values are strings, matching `csv.DictReader`.** pain001
   renders XML from whatever a loader returns, and its CSV loader yields
   strings. This loader returned Excel's native types, so a cell
-  displaying `100.00` — stored as the float `100.0` — reached the XML
+  displaying `100.00` - stored as the float `100.0` - reached the XML
   as `100.0` where the CSV path produced `100.00`. Same spreadsheet,
   two different amounts, depending on which container it arrived in.
 
@@ -726,18 +751,18 @@ every other member, and carries the breaking change below.
 
 - **Excel date/time cells are refused.** They previously passed through
   untouched, so a `datetime` object reached pain001 and stringified as
-  `2026-03-01 00:00:00` — a value no ISO 20022 date field accepts.
+  `2026-03-01 00:00:00` - a value no ISO 20022 date field accepts.
   Excel stores dates as offsets against a workbook epoch and the 1900
   and 1904 systems differ by four years, so the loader will not guess.
   The error names the sheet, column and row, and says to format the
-  column as Text and use ISO-8601 — completing the date-handling
+  column as Text and use ISO-8601 - completing the date-handling
   requirement of pain001#180.
 
 ## [0.0.54] - 2026-07-18
 
 ### Changed
 
-- Require `pain001 >= 0.0.56` — the release that ships the `pain001.plugins`
+- Require `pain001 >= 0.0.56` - the release that ships the `pain001.plugins`
   substrate this loader auto-discovers through. (The substrate landed on PyPI
   in pain001 0.0.56, alongside the 0.0.55 path-injection hardening; the CI
   git-branch fallback used while it was in flight is removed.)
@@ -752,22 +777,22 @@ ISO 20022 payment library to read payment data directly from Excel
 `.xlsx` / `.xlsm` files. Drop-in: install both packages and `.xlsx`
 files dispatch automatically.
 
-- **`XlsxLoader`** — implements the structural
+- **`XlsxLoader`** - implements the structural
   `pain001.plugins.AbstractLoader` Protocol without subclassing.
   Just exposes `meta`, `extensions`, `load`, and `load_streaming`.
-- **First-sheet header dispatch** — row 1 becomes the dict keys,
+- **First-sheet header dispatch** - row 1 becomes the dict keys,
   rows 2..N become the records. Cells are read with `openpyxl`'s
   `data_only=True` so formulas resolve to their cached last-saved
   value.
-- **Streaming variant** — `load_streaming(path, chunk_size)`
+- **Streaming variant** - `load_streaming(path, chunk_size)`
   honours pain001's `--streaming` mode.
-- **IBAN safety guard** — refuses any row whose
+- **IBAN safety guard** - refuses any row whose
   `debtor_account_IBAN` / `creditor_account_IBAN` /
   `charge_account_IBAN` cell is typed as a number, surfacing a
   clear remediation pointing at Excel's "Format Cells > Number >
   Text" workflow. Protects against the silent leading-zero-stripping
   that breaks SAP / Oracle / Workday exports.
-- **Entry-point auto-discovery** — registered via the standard
+- **Entry-point auto-discovery** - registered via the standard
   `pain001.loaders` entry-point group in `pyproject.toml`; pain001
   picks the loader up at process start with no manual wiring.
 - **Two runnable examples** at `examples/` that double as
@@ -776,7 +801,7 @@ files dispatch automatically.
 ### Requirements
 
 - Python 3.10 or later.
-- `pain001 >= 0.0.54, < 1` — the plugin substrate
+- `pain001 >= 0.0.54, < 1` - the plugin substrate
   (`pain001.plugins`) ships in pain001 v0.0.54. The package metadata
   declares this dependency explicitly; `pip` will pull a compatible
   pain001 automatically.

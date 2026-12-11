@@ -1,13 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
-<!--
-README template. Global rules: see ~/Code/AGENTS.md and ~/Code/REPO-STANDARD.md.
-Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/releases/tag/v0.0.5
-Every image (logo, demo) uses an absolute https URL so it renders on PyPI,
-crates.io, npm and other registries, which do not resolve relative paths.
--->
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001/v1/logos/pain001.svg" alt="pain001-loader-xlsx logo" width="128" />
+  <img src="https://cloudcdn.pro/pain001-loader-xlsx/v1/logos/pain001-loader-xlsx.svg" alt="pain001-loader-xlsx logo" width="128" />
 </p>
 
 <h1 align="center">pain001-loader-xlsx</h1>
@@ -19,14 +13,14 @@ crates.io, npm and other registries, which do not resolve relative paths.
 <p align="center">
   <a href="https://github.com/sebastienrousseau/pain001-loader-xlsx/actions"><img src="https://img.shields.io/github/actions/workflow/status/sebastienrousseau/pain001-loader-xlsx/ci.yml?style=for-the-badge&logo=github" alt="Build" height="28" /></a>
   <a href="https://pypi.org/project/pain001-loader-xlsx/"><img src="https://img.shields.io/pypi/v/pain001-loader-xlsx?style=for-the-badge&color=fc8d62&logo=python" alt="Registry" height="28" /></a>
-  <a href="https://sebastienrousseau.com/pain001-loader-xlsx/api.html"><img src="https://img.shields.io/badge/docs-manual-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
+  <a href="https://sebastienrousseau.com/pain001-loader-xlsx/"><img src="https://img.shields.io/badge/docs-manual-blue?style=for-the-badge&labelColor=555555&logo=readthedocs" alt="Docs" height="28" /></a>
   <a href="https://scorecard.dev/viewer/?uri=github.com/sebastienrousseau/pain001-loader-xlsx"><img src="https://img.shields.io/ossf-scorecard/github.com/sebastienrousseau/pain001-loader-xlsx?style=for-the-badge&label=OpenSSF%20Scorecard&logo=openssf" alt="OpenSSF Scorecard" height="28" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0%20OR%20MIT-blue.svg?style=for-the-badge" alt="License: Apache-2.0 OR MIT" height="28" /></a>
   <a href="https://github.com/sebastienrousseau/pain001-loader-xlsx/blob/main/docs/POLICIES.md"><img src="https://img.shields.io/badge/Python-3.11%2B-93450a.svg?style=for-the-badge&logo=python" alt="Python 3.11 or newer" height="28" /></a>
 </p>
 
 <p align="center">
-  <img src="https://cloudcdn.pro/pain001-loader-xlsx/v1/images/demo-0.0.97.gif" alt="pain001-loader-xlsx demo: examples/01_load_xlsx.py loads two payment rows from a workbook it writes, then examples/02_iban_safety_guard.py shows a numeric IBAN cell refused with Excel's Text-format guidance" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-loader-xlsx/v1/images/demo-0.0.98.gif" alt="pain001-loader-xlsx demo: examples/01_load_xlsx.py loads two payment rows from a workbook it writes, then examples/02_iban_safety_guard.py shows a numeric IBAN cell refused with Excel's Text-format guidance" width="100%" />
 </p>
 
 ---
@@ -41,7 +35,7 @@ crates.io, npm and other registries, which do not resolve relative paths.
 
 **The pain001-loader-xlsx ecosystem**
 
-- [The pain001-loader-xlsx ecosystem](#the-pain001-loader-xlsx-ecosystem): core and this companion
+- [The pain001-loader-xlsx ecosystem](#the-pain001-loader-xlsx-ecosystem): the fourteen pain001 suite repositories and what each is for
 
 **Library reference**
 
@@ -71,9 +65,9 @@ crates.io, npm and other registries, which do not resolve relative paths.
 python -m pip install pain001-loader-xlsx
 ```
 
-> **Latest release: v0.0.97**: released in lockstep with the pain001
-> suite, for Python 3.11+; the loader is unchanged and requires
-> `pain001 >= 0.0.97`. See [CHANGELOG.md](CHANGELOG.md).
+> **Latest release: v0.0.98**: released in lockstep with the pain001
+> suite, for Python 3.11+; the loader is unchanged and pre-tag CI keeps
+> `pain001 >= 0.0.97` until core 0.0.98 publishes to PyPI. See [CHANGELOG.md](CHANGELOG.md).
 
 Published packages and development checkouts are distinct. Test unreleased
 changes on this companion's development branches against the matching core
@@ -116,12 +110,26 @@ creates synthetic workbooks. `-o` specifies an output directory, not a filename.
 
 ## The pain001-loader-xlsx ecosystem
 
-This independently installed companion delegates payment behavior to core.
-Coordinated versioning does not imply branch changes have been released.
+`pain001-loader-xlsx` is one of the fourteen repositories of the `pain001` suite.
+Every member ships the same version, core first, and delegates ISO 20022
+validation and XML generation to `pain001`.
 
 | Component | Purpose | Use case |
 | :--- | :--- | :--- |
-| [pain001](https://github.com/sebastienrousseau/pain001) | Generation and validation | Shared contracts and XML engine |
+| [`pain001`](https://github.com/sebastienrousseau/pain001) | Generation, validation, CLI and REST | Payment-file pipelines and shared contracts |
+| [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
+| [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
+| [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
+| **`pain001-loader-xlsx`** | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs (this package) |
+| [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
+| [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
+| [`pain001-fast`](https://github.com/sebastienrousseau/pain001-fast) | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
+| [`pain001.com`](https://github.com/sebastienrousseau/pain001.github.io) | Website and browser demo | Browse documentation and try the library |
+| [`pain001-sdk-go`](https://github.com/sebastienrousseau/pain001-sdk-go) | Go client for the REST API, tested with the conformance kit | Call the REST API from Go services |
+| [`pain001-sdk-java`](https://github.com/sebastienrousseau/pain001-sdk-java) | Java client for the REST API, tested with the conformance kit | Call the REST API from JVM applications |
+| [`pain001-sdk-rust`](https://github.com/sebastienrousseau/pain001-sdk-rust) | Rust client for the REST API, tested with the conformance kit | Call the REST API from Rust programs |
+| [`pain001-sdk-dotnet`](https://github.com/sebastienrousseau/pain001-sdk-dotnet) | .NET client for the REST API, tested with the conformance kit | Call the REST API from .NET applications |
+| [`pain001-sdk-cpp`](https://github.com/sebastienrousseau/pain001-sdk-cpp) | C++ client for the REST API, tested with the conformance kit | Call the REST API from C++ programs |
 
 ---
 
@@ -129,7 +137,12 @@ Coordinated versioning does not imply branch changes have been released.
 
 | Area | Capability | Status |
 | :--- | :--- | :--- |
-| Integration | Excel loading and streaming | Test-gated companion package |
+| Streaming ingestion | Read-only, data-only `openpyxl` workbook streaming via `load_streaming(path, chunk_size)` with bounded chunk memory and guaranteed workbook cleanup | Supported |
+| Auto-discovery | `pain001.loaders` entry-point registration dispatching `.xlsx` and `.xlsm` files automatically in `pain001` | Supported |
+| Typed cell coercion | Exact `Decimal` precision recovered from `number_format`, OOXML `_xHHHH_` escape decoding, and ISO-8601 date text enforcement (Excel temporal and numeric-IBAN cells refused) | Supported |
+| Sheet selection | Deterministic first-sheet (`sheetnames[0]`) ingestion; arbitrary sheet selection by name or index is not mapped (one sheet, one batch by design) | First sheet only |
+| DoS & safety guardrails | Macro-free read-only OOXML streaming, XML 1.0 illegal control-character refusal, and upstream `pain001` path, archive-expansion (zip-bomb) and cell-budget validation | Supported (core + loader) |
+| Row-to-mapping iterator | Deterministic row-to-dictionary iterator mapping row 1 headers to CSV-equivalent string values | Supported |
 
 ---
 
@@ -161,19 +174,12 @@ See [`docs/BENCHMARKS.md`](docs/BENCHMARKS.md) for methodology and full results.
 
 ## Features
 
-`XlsxLoader` implements `AbstractLoader` via the `pain001.loaders` entry point.
-It reads `.xlsx`/`.xlsm`, first sheet only, row 1 as headers. Read-only, data-only
-openpyxl access returns cached formula values, which can be stale or absent;
-no formulas or macros are evaluated.
-
-Numeric IBAN cells are rejected with column-specific Text-format guidance.
-Text-valued IBAN cells are accepted even with General formatting. Excel date,
-time and datetime objects are rejected; use ISO-8601 text. Formatting a damaged
-identifier as Text cannot restore lost digits: recover the source value.
-Text cells carry what Excel displays: OOXML `_xHHHH_` escapes such as
-`_x000D_` are decoded, and a character XML cannot carry is refused with its
-column, row and code point. Streaming yields bounded chunks and workbooks
-close on errors.
+- **Entry-point auto-discovery**: implements `pain001.plugins.AbstractLoader` via the `pain001.loaders` entry point so `pain001` dispatches `.xlsx` and `.xlsm` paths automatically.
+- **Streaming `openpyxl` read-only ingestion**: opens workbooks with `read_only=True, data_only=True` (cached formula values only; no formula engine or VBA macros executed), yields fixed-size `LoaderResult` chunks from `load_streaming(path, chunk_size)`, and closes the workbook handle on exit or error.
+- **Numeric-IBAN corruption guard**: refuses any row where `debtor_account_IBAN`, `creditor_account_IBAN` or `charge_account_IBAN` is typed as an Excel number (which silently strips leading zeros), naming the column and Excel `Text`-format fix; text-valued IBAN cells pass even under General formatting.
+- **Epoch-safe ISO-8601 date enforcement**: refuses Excel `date`, `time`, `datetime` and `timedelta` objects rather than guessing between the 1900 and 1904 workbook epochs; payment dates must be written as ISO-8601 (`YYYY-MM-DD`) text.
+- **Exact decimal and OOXML escape coercion**: recovers pinned decimal places from `number_format` via `decimal.Decimal` (`ROUND_HALF_UP`), decodes ECMA-376 `_xHHHH_` escapes such as `_x000D_` into displayed text, and refuses XML 1.0 illegal control characters and lone surrogates with column, row and code point.
+- **Deterministic row-to-mapping iterator**: reads row 1 of the first worksheet as headers and maps rows 2..N to string dictionaries that produce byte-identical XML to the equivalent CSV.
 
 ---
 
@@ -201,9 +207,12 @@ See [examples/README.md](examples/README.md) for how to run them.
 
 ## When not to use pain001-loader-xlsx
 
-No legacy `.xls`, multi-sheet merging, formula evaluation or identifier repair.
-Convert legacy files explicitly and preserve account values as text at source.
-This is a payment-record adapter, not a general spreadsheet engine.
+- **Legacy binary `.xls` (BIFF) workbooks**: not supported; convert legacy files to `.xlsx` explicitly and preserve account identifiers as text at source.
+- **Multi-sheet payment batches and sheet selection**: only the first worksheet (`sheetnames[0]`) is read so one workbook maps deterministically to one batch; consolidate multiple sheets before running.
+- **Live formula evaluation and VBA macros**: workbooks open in `read_only=True, data_only=True` mode; uncached formulas read as empty and macros never run.
+- **Damaged numeric identifiers**: re-formatting a corrupted numeric IBAN cell as `Text` cannot restore stripped leading zeros; re-export the raw string from the source ERP or treasury system.
+- **Password-encrypted workbooks**: pre-decrypt encrypted OOXML files upstream (for example with `msoffcrypto-tool`) before passing plaintext to `pain001`.
+- **Other payment input formats**: use [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) for SWIFT MT101 messages or `pain001`'s built-in loaders for CSV, JSON, JSONL and SQLite.
 
 ---
 
@@ -260,3 +269,5 @@ compatibility review. No stronger platform or stability guarantee is implied.
 
 Dual-licensed under [Apache-2.0](LICENSE-APACHE) OR [MIT](LICENSE-MIT), at your
 option. See [LICENSE](LICENSE). Dependencies retain their own licences.
+
+Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>.

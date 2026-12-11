@@ -37,7 +37,11 @@ type-check: ## mypy --strict over the package and the gate scripts
 	$(PYTHON) -m mypy pain001_loader_xlsx scripts/check_api.py \
 		scripts/check_complexity.py scripts/check_dependencies.py \
 		scripts/check_links.py scripts/check_reproducible.py \
-		scripts/check_suite_consistency.py scripts/release_notes.py
+		scripts/check_suite_consistency.py scripts/release_notes.py \
+		scripts/verify_versions.py
+
+verify-versions: ## Every version source agrees with pyproject.toml
+	$(PYTHON) scripts/verify_versions.py
 
 complexity: ## Complexity ceilings against complexity-baseline.json (needs requirements/complexity.txt)
 	$(PYTHON) scripts/check_complexity.py
@@ -100,8 +104,8 @@ fuzz: ## Atheris for FUZZ_SECONDS (default 60); Linux x86_64, needs requirements
 demo: ## Re-render .github/demo.gif from .github/demo.tape (needs vhs)
 	vhs .github/demo.tape
 
-check: lint type-check complexity dependencies api linkcheck test doc-coverage ## Run all gates
+check: lint type-check complexity verify-versions dependencies api linkcheck test doc-coverage ## Run all gates
 
-.PHONY: help dev-install install test lint format type-check complexity \
+.PHONY: help dev-install install test lint format type-check verify-versions complexity \
 	dependencies api reproducible doc-coverage docs docs-lint linkcheck \
 	mutate audit pip-compile fuzz demo check

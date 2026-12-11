@@ -47,6 +47,7 @@ jobs:
             echo "Version mismatch; aborting." >&2
             exit 1
           fi
+          python3 scripts/verify_versions.py
 
       # Hash-pinned, hatchling included: --no-isolation builds with the
       # pinned backend instead of fetching one at build time.

@@ -92,8 +92,8 @@ Issues spanning multiple packages can be filed against `pain001`
 
 | Version | Supported? |
 | :--- | :--- |
-| 0.0.97 (latest) | ✅ |
-| 0.0.96 (prior) | ✅ security fixes |
-| ≤ 0.0.95 (0.0.76 was never published) | ❌ |
+| 0.0.98 (latest) | ✅ |
+| 0.0.97 (prior) | ✅ security fixes |
+| ≤ 0.0.96 (0.0.76 was never published) | ❌ |
 
 Requires Python 3.11+ and `pain001 >= 0.0.97`.
