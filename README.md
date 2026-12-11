@@ -120,7 +120,7 @@ validation and XML generation to `pain001`.
 | [`pain001-mcp`](https://github.com/sebastienrousseau/pain001-mcp) | Model Context Protocol server | Agent tools for payment data |
 | [`pain001-lsp`](https://github.com/sebastienrousseau/pain001-lsp) | Language Server Protocol server | Editor diagnostics for payment data |
 | [`pain001-loader-mt101`](https://github.com/sebastienrousseau/pain001-loader-mt101) | SWIFT MT101 loader plugin | Convert supported MT101 inputs |
-| **`pain001-loader-xlsx`** | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs (this package) |
+| **[`pain001-loader-xlsx`](https://github.com/sebastienrousseau/pain001-loader-xlsx)** | Excel loader plugin | Read `.xlsx` and `.xlsm` payment inputs (this package) |
 | [`pain001-mockbank`](https://github.com/sebastienrousseau/pain001-mockbank) | Synthetic SFTP bank-response test service | Generate pain.002 replies in integration tests |
 | [`pain001-plugin-template`](https://github.com/sebastienrousseau/pain001-plugin-template) | Cookiecutter plugin scaffold | Develop an external loader or validator |
 | [`pain001-fast`](https://github.com/sebastienrousseau/pain001-fast) | Experimental native validation extension | Optional IBAN, BIC and character-set helpers |
