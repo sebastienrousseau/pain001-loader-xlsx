@@ -15,14 +15,14 @@ source file carries an SPDX header.
 ## Minimum toolchain policy
 
 Python 3.11 or newer; full policy in [`POLICIES.md`](POLICIES.md). Pure Python
-built with Hatchling (`hatchling >= 1.21`), requiring `pain001 >= 0.0.96, < 1`
+built with Hatchling (`hatchling >= 1.21`), requiring `pain001 >= 0.0.97, < 1`
 and `openpyxl >= 3.1, < 4`. Standalone static (`musl`) binaries are not
 applicable because this package is a pure-Python plugin library registered via
 `pain001.loaders` entry points.
 
 ## Dependency pin model
 
-- `pyproject.toml` declares `pain001 >= 0.0.96, < 1` and
+- `pyproject.toml` declares `pain001 >= 0.0.97, < 1` and
   `openpyxl >= 3.1, < 4`.
 - `requirements/*.txt` are hash-pinned (`pip install --require-hashes`) from
   `requirements/*.in` via `uv pip compile --generate-hashes` and audited on
