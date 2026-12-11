@@ -1,0 +1,14 @@
+{
+  "pyproject.toml:runtime": 2,
+  "requirements/audit.txt": 29,
+  "requirements/build.txt": 39,
+  "requirements/complexity.txt": 5,
+  "requirements/dev.txt": 42,
+  "requirements/docs-lint.txt": 1,
+  "requirements/docs.txt": 47,
+  "requirements/fuzz.txt": 21,
+  "requirements/lint.txt": 31,
+  "requirements/mutation.txt": 45,
+  "requirements/runtime.txt": 20,
+  "requirements/test.txt": 37
+}

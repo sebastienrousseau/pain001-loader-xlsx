@@ -11,11 +11,12 @@ permissions:
 
 jobs:
   test:
-    name: Test (Python ${{ matrix.python-version }})
-    runs-on: ubuntu-latest
+    name: Test (${{ matrix.os }}, Python ${{ matrix.python-version }})
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -44,8 +45,10 @@ jobs:
           # Only the XML report is CI-specific.
           pytest tests/ --cov-report=xml -v
 
-      - name: Canonical README is current
-        run: python scripts/render_readme.py --check
+      - name: Canonical README is current and Quick Start install snippet passes
+        run: |
+          python scripts/render_readme.py --check
+          pytest tests/test_readme.py -v --no-cov
 
       # Not a timing gate -- wall-clock is not comparable between
       # runners. This proves the benchmark still runs against the
@@ -69,7 +72,7 @@ jobs:
       - name: Upload benchmark results
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: benchmarks-py${{ matrix.python-version }}
+          name: benchmarks-${{ matrix.os }}-py${{ matrix.python-version }}
           path: .benchmarks/
 
   test-all:
@@ -89,7 +92,7 @@ jobs:
         run: test "$RESULT" = success
 
   # release.yml refuses to publish without releases/v<version>.md, but it
-  # only finds out after a tag has been pushed — which is how v0.1.0 failed
+  # only finds out after a tag has been pushed: which is how v0.1.0 failed
   # with "Release notes missing at releases/v0.1.0.md" on an already-public
   # tag. Same check, moved to where it costs a red PR instead of a bad tag.
   release-notes:
@@ -117,6 +120,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Set up Python
@@ -135,7 +139,20 @@ jobs:
         run: ruff format --check pain001_loader_xlsx/ tests/ examples/ benches/ scripts/ fuzz/
 
       - name: Mypy
-        run: mypy pain001_loader_xlsx/ scripts/check_complexity.py scripts/check_suite_consistency.py scripts/release_notes.py
+        run: |
+          mypy pain001_loader_xlsx/ scripts/check_api.py \
+            scripts/check_complexity.py scripts/check_dependencies.py \
+            scripts/check_links.py scripts/check_reproducible.py \
+            scripts/check_suite_consistency.py scripts/release_notes.py
+
+      - name: Non-increasing dependency baseline
+        run: python scripts/check_dependencies.py
+
+      - name: Public API breakage check (griffe-equivalent stdlib AST)
+        run: python scripts/check_api.py
+
+      - name: Link and anchor check (linkcheck)
+        run: python scripts/check_links.py
 
   # The native advisory audit over every hash-pinned requirements file, so
   # a published advisory against pain001, openpyxl or a tool fails the pull
@@ -189,3 +206,50 @@ jobs:
         run: |
           python scripts/check_complexity.py
           complexipy pain001_loader_xlsx scripts benches examples fuzz --max-complexity-allowed 15 --quiet
+
+  staged-install:
+    name: Staged Unix install (GNUmakefile)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify make DESTDIR install and uninstall
+        run: |
+          make DESTDIR="$RUNNER_TEMP/stage" install
+          test -s "$RUNNER_TEMP/stage/usr/local/share/licenses/pain001-loader-xlsx/LICENSE"
+          make DESTDIR="$RUNNER_TEMP/stage" uninstall
+
+  reproducible:
+    name: Reproducible wheel and sdist build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install build tooling (hash-pinned)
+        run: pip install --require-hashes -r requirements/build.txt
+
+      - name: Build twice under SOURCE_DATE_EPOCH and compare SHA-256
+        run: python scripts/check_reproducible.py
+
+  devcontainer:
+    name: Devcontainer smoke build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build devcontainer image and verify Python toolchain
+        run: |
+          docker build -f .devcontainer/Dockerfile -t pain001-loader-xlsx-devcontainer .devcontainer
+          docker run --rm pain001-loader-xlsx-devcontainer python3 --version

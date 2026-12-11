@@ -10,10 +10,10 @@ for the cross-package decision model.
 | Maintainer | GitHub | Areas | Release authority |
 | :--- | :--- | :--- | :--- |
 | Sebastien Rousseau (lead) | [@sebastienrousseau](https://github.com/sebastienrousseau) | All | Yes |
-| _open_ | — | — | — |
+| _open_ | - | - | - |
 
-We are **actively looking for a second maintainer** — see
-[SUPPORT.md#contributing--maintaining](SUPPORT.md#contributing--maintaining).
+We are **actively looking for a second maintainer**: see
+[CONTRIBUTING.md](CONTRIBUTING.md) and [SUPPORT.md#support](SUPPORT.md#support).
 
 ## Emeritus
 

@@ -26,7 +26,7 @@ crates.io, npm and other registries, which do not resolve relative paths.
 </p>
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sebastienrousseau/pain001-loader-xlsx/main/.github/demo.gif" alt="pain001-loader-xlsx demo: examples/01_load_xlsx.py loads two payment rows from a workbook it writes, then examples/02_iban_safety_guard.py shows a numeric IBAN cell refused with Excel's Text-format guidance" width="100%" />
+  <img src="https://cloudcdn.pro/pain001-loader-xlsx/v1/images/demo-0.0.97.gif" alt="pain001-loader-xlsx demo: examples/01_load_xlsx.py loads two payment rows from a workbook it writes, then examples/02_iban_safety_guard.py shows a numeric IBAN cell refused with Excel's Text-format guidance" width="100%" />
 </p>
 
 ---
@@ -71,7 +71,7 @@ crates.io, npm and other registries, which do not resolve relative paths.
 python -m pip install pain001-loader-xlsx
 ```
 
-> **Latest release: v0.0.96**: released in lockstep with the pain001
+> **Latest release: v0.0.97**: released in lockstep with the pain001
 > suite, for Python 3.11+; the loader is unchanged and requires
 > `pain001 >= 0.0.96`. See [CHANGELOG.md](CHANGELOG.md).
 
@@ -79,12 +79,26 @@ Published packages and development checkouts are distinct. Test unreleased
 changes on this companion's development branches against the matching core
 branch. Versions track core 0.0.x releases.
 
+Because this package is a pure-Python entry-point plugin with no CLI binary,
+standalone static (`musl`) binaries, shell completions, manpage files and
+container runtime images are not applicable. Downstream packagers can stage
+documentation and licences via `make DESTDIR=/tmp/stage install`; Repology
+tracking status and distro packaging guidance live in
+[`docs/packaging.md`](docs/packaging.md).
+
 ---
 
 ## Requirements
 
-Python 3.11 or newer. CI tests 3.11–3.14 on Linux. See
-[toolchain policy](docs/POLICIES.md); no distro-system-Python claim is made.
+Python 3.11 or newer, tested in CI on 3.11, 3.12, 3.13 and 3.14 on Linux and
+macOS. See [toolchain policy](docs/POLICIES.md); no distro-system-Python claim
+is made.
+
+| Axis | Minimum toolchain policy |
+| :--- | :--- |
+| Python floor | `>= 3.11` (matches the `pain001` suite minimum toolchain) |
+| CI matrix | CPython 3.11, 3.12, 3.13 and 3.14 on Linux (`ubuntu-latest`) and macOS (`macos-latest`) |
+| Floor raise rule | Raised only when an upstream Python minor reaches end-of-life or a security fix requires it, recorded in [`docs/POLICIES.md`](docs/POLICIES.md) and `CHANGELOG.md` |
 
 ---
 
@@ -228,7 +242,9 @@ Report vulnerabilities according to [`SECURITY.md`](SECURITY.md).
 
 [What is pain.001?](https://pain001.com/pain-001/) · [User manual](https://sebastienrousseau.com/pain001-loader-xlsx/) · [API reference](https://sebastienrousseau.com/pain001-loader-xlsx/api.html) ·
 [Developer guide](DEVELOPMENT.md) ·
-[Family map](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem)
+[Family map](https://github.com/sebastienrousseau/pain001#the-pain001-ecosystem) ·
+[Implementation plan](https://github.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN.md) ·
+[Migration guide](docs/MIGRATION.md) · [Packaging](docs/packaging.md)
 
 ---
 

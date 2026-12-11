@@ -19,6 +19,35 @@ plugin built against a newer contract than its host raises rather than
 misbehaving — but it is a safety net, not the versioning rule. See
 `pain001.suite`, which a daily job checks against PyPI.
 
+## [0.0.97] - 2026-12-11
+
+### Added
+
+- Tier L3 portfolio compliance alignment (`.compliance.yml`, `GNUmakefile`
+  `PREFIX`/`DESTDIR` staged install contract, `pkg/` verification and
+  packaging docs, `docs/MIGRATION.md`, `docs/packaging.md`,
+  `dependency-baseline.json`, and digest-pinned `.devcontainer/Dockerfile`).
+- In-house standard-library CI gates: AST public-API breakage checker
+  (`scripts/check_api.py`, `make api`), non-increasing third-party dependency
+  ratchet (`scripts/check_dependencies.py`, `make dependencies`), offline
+  Markdown/HTML link and author-link validator (`scripts/check_links.py`,
+  `make linkcheck`), and reproducible double-build SHA-256 check
+  (`scripts/check_reproducible.py`, `make reproducible`).
+- ClusterFuzzLite continuous PR fuzzing (`.clusterfuzzlite/`,
+  `.github/workflows/cflite-pr.yml`).
+
+### Changed
+
+- Release 0.0.97 in lockstep with the pain001 suite; `XlsxLoader` workbook
+  reading, cell coercion guards and streaming behave identically to 0.0.96,
+  keeping `pain001 >= 0.0.96, < 1` until core 0.0.97 publishes on PyPI.
+- Moved the README demo URL to `cloudcdn.pro`, added the minimum-toolchain
+  policy matrix and family implementation-plan link, aligned the Sphinx footer
+  template to `© 2026 <a href="https://sebastienrousseau.com/" rel="author">Sebastien Rousseau</a>`,
+  expanded the CI test matrix across `ubuntu-latest` and `macos-latest`, and
+  aligned `.github/pull_request_template.md` with the canonical portfolio
+  template.
+
 ## [0.0.96] - 2026-12-07
 
 ### Changed

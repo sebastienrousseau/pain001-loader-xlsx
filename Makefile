@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0 OR MIT
 # pain001-loader-xlsx developer targets. CI runs the same commands.
 .DEFAULT_GOAL := help
-PYTHON ?= python
+PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
+BIN := $(dir $(PYTHON))
 # Mutation score floor for the loader and the normaliser: 88.2% (217 of
 # 246) on 2026-10-21, up from 85.2% (144 of 169) on 2026-09-18 and 68.6%
 # before the guard-message tests. The floor sits under it so one flaky
@@ -10,11 +11,16 @@ PYTHON ?= python
 MUTATION_FLOOR ?= 86
 
 help: ## Show this help
-	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  %-14s %s\n", $$1, $$2}'
+	@grep -hE '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort -u | \
+		awk 'BEGIN {FS = ":.*?## "}; {printf "  %-16s %s\n", $$1, $$2}'
 
-install: ## Install the hash-pinned test tree, then the package (lint: requirements/lint.txt)
+dev-install: ## Install the hash-pinned test tree, then the package (lint: requirements/lint.txt)
 	$(PYTHON) -m pip install --require-hashes -r requirements/test.txt
 	$(PYTHON) -m pip install --no-deps -e .
+
+ifndef GNUMAKEFILE_LOADED
+install: dev-install ## Install the hash-pinned test tree, then the package
+endif
 
 test: ## Run tests with the 100% line+branch coverage gate
 	$(PYTHON) -m pytest tests/ --cov=pain001_loader_xlsx --cov-branch --cov-report=term-missing --cov-fail-under=100 -q
@@ -23,25 +29,41 @@ lint: ## Ruff check and format check
 	$(PYTHON) -m ruff check .
 	$(PYTHON) -m ruff format --check .
 
+format: ## Ruff format and lint fix
+	$(PYTHON) -m ruff format .
+	$(PYTHON) -m ruff check --fix .
+
 type-check: ## mypy --strict over the package and the gate scripts
-	$(PYTHON) -m mypy pain001_loader_xlsx scripts/check_complexity.py scripts/check_suite_consistency.py scripts/release_notes.py
+	$(PYTHON) -m mypy pain001_loader_xlsx scripts/check_api.py \
+		scripts/check_complexity.py scripts/check_dependencies.py \
+		scripts/check_links.py scripts/check_reproducible.py \
+		scripts/check_suite_consistency.py scripts/release_notes.py
 
 complexity: ## Complexity ceilings against complexity-baseline.json (needs requirements/complexity.txt)
 	$(PYTHON) scripts/check_complexity.py
-	complexipy pain001_loader_xlsx scripts benches examples fuzz --max-complexity-allowed 15 --quiet
+	$(BIN)complexipy pain001_loader_xlsx scripts benches examples fuzz --max-complexity-allowed 15 --quiet
+
+dependencies: ## Enforce non-increasing third-party dependency baseline
+	$(PYTHON) scripts/check_dependencies.py
+
+api: ## Check public Python API against the newest release tag
+	$(PYTHON) scripts/check_api.py
+
+reproducible: ## Build wheel and sdist twice under SOURCE_DATE_EPOCH and compare SHA-256
+	$(PYTHON) scripts/check_reproducible.py
 
 doc-coverage: ## 100% docstring coverage
 	$(PYTHON) -m interrogate --fail-under 100 pain001_loader_xlsx
 
 docs: ## Build the Sphinx documentation (warnings are errors)
-	sphinx-build -W --keep-going -b html docs docs/_build/html
+	$(PYTHON) -m sphinx -W --keep-going -b html docs docs/_build/html
 
 docs-lint: ## codespell (requirements/docs-lint.txt) and markdownlint-cli2 (needs Node)
-	codespell
+	$(BIN)codespell
 	npx --yes markdownlint-cli2@0.23.3 "**/*.md"
 
-linkcheck: ## Check the manual's external links (network; needs requirements/docs.txt)
-	sphinx-build -b linkcheck docs docs/_build/linkcheck
+linkcheck: ## Validate Markdown links, anchors, CDN image URLs and built HTML author links
+	$(PYTHON) scripts/check_links.py
 
 mutate: ## Mutation testing (mutmut 3, config in pyproject)
 	rm -rf mutants
@@ -78,6 +100,8 @@ fuzz: ## Atheris for FUZZ_SECONDS (default 60); Linux x86_64, needs requirements
 demo: ## Re-render .github/demo.gif from .github/demo.tape (needs vhs)
 	vhs .github/demo.tape
 
-check: lint type-check complexity test doc-coverage ## Run all gates
+check: lint type-check complexity dependencies api linkcheck test doc-coverage ## Run all gates
 
-.PHONY: help install test lint type-check complexity doc-coverage docs docs-lint linkcheck mutate audit pip-compile fuzz demo check
+.PHONY: help dev-install install test lint format type-check complexity \
+	dependencies api reproducible doc-coverage docs docs-lint linkcheck \
+	mutate audit pip-compile fuzz demo check
