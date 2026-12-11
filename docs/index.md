@@ -1,3 +1,5 @@
+<!-- SPDX-License-Identifier: Apache-2.0 OR MIT -->
+
 # pain001-loader-xlsx
 
 Excel workbooks as input to ISO 20022 pain.001, as a loader plugin for the
@@ -13,6 +15,8 @@ explains its structure, versions and a complete, schema-valid example.
 readme
 ARCHITECTURE
 POLICIES
+MIGRATION
+packaging
 COMPARISON
 BENCHMARKS
 api

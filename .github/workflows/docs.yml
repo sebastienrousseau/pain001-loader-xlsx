@@ -90,7 +90,9 @@ jobs:
           pip install --no-deps -e .
 
       - name: Sphinx linkcheck
-        run: sphinx-build -b linkcheck docs docs/_build/linkcheck
+        run: |
+          python scripts/check_links.py
+          sphinx-build -b linkcheck docs docs/_build/linkcheck
 
   deploy:
     if: github.event_name != 'pull_request'

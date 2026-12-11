@@ -5,13 +5,10 @@
 from __future__ import annotations
 
 import importlib.metadata
-from typing import Any
-
-from markupsafe import Markup
 
 project = "pain001-loader-xlsx"
 author = "Sebastien Rousseau"
-copyright = "2023-2026 Sebastien Rousseau"
+copyright = "2023-2026, Sebastien Rousseau"
 try:
     release = importlib.metadata.version("pain001-loader-xlsx")
 except importlib.metadata.PackageNotFoundError:
@@ -28,6 +25,7 @@ extensions = [
 myst_enable_extensions = ["colon_fence", "deflist"]
 myst_heading_anchors = 3
 source_suffix = {".rst": "restructuredtext", ".md": "markdown"}
+templates_path = ["_templates"]
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "readme-template.md"]
 # The README is included as a page: its repository-relative links,
 # diagram fences and heading levels are right for GitHub, not for Sphinx.
@@ -39,6 +37,8 @@ suppress_warnings = [
 intersphinx_mapping = {"python": ("https://docs.python.org/3", None)}
 html_theme = "furo"
 html_title = f"pain001-loader-xlsx {release}"
+html_show_copyright = False
+html_context = {"author_year": "2026"}
 autodoc_member_order = "bysource"
 autodoc_typehints = "description"
 
@@ -47,27 +47,8 @@ autodoc_typehints = "description"
 linkcheck_anchors_ignore_for_url = [r"https://github\.com/.*"]
 linkcheck_retries = 3
 linkcheck_timeout = 30
-
-
-def _link_author(
-    app: Any,
-    pagename: str,
-    templatename: str,
-    context: dict[str, Any],
-    doctree: Any,
-) -> None:
-    """Link the author's name in every page footer.
-
-    The theme escapes ``copyright``; a ``Markup`` value passes through
-    unchanged, so the HTML footer carries the link and every other
-    builder keeps the plain text above.
-    """
-    context["copyright"] = Markup(
-        '2023-2026 <a href="https://sebastienrousseau.com/" rel="author">'
-        "Sebastien Rousseau</a>"
-    )
-
-
-def setup(app: Any) -> None:
-    """Register the footer hook."""
-    app.connect("html-page-context", _link_author)
+linkcheck_ignore = [
+    r"https://github\.com/sebastienrousseau/pain001-loader-xlsx/(blob|tree)/main/",
+    r"https://github\.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN\.md",
+    r"https://cloudcdn\.pro/.*",
+]
