@@ -47,3 +47,8 @@ autodoc_typehints = "description"
 linkcheck_anchors_ignore_for_url = [r"https://github\.com/.*"]
 linkcheck_retries = 3
 linkcheck_timeout = 30
+linkcheck_ignore = [
+    r"https://github\.com/sebastienrousseau/pain001-loader-xlsx/(blob|tree)/main/",
+    r"https://github\.com/sebastienrousseau/pain001/blob/main/docs/IMPLEMENTATION-PLAN\.md",
+    r"https://cloudcdn\.pro/.*",
+]

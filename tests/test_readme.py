@@ -20,6 +20,7 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+from urllib.parse import urlparse
 
 import openpyxl
 
@@ -142,7 +143,9 @@ def test_every_readme_image_is_an_absolute_url() -> None:
     sources = re.findall(r'(?:src|srcset)="([^"]+)"', README)
     assert sources
     assert all(source.startswith("https://") for source in sources), sources
-    assert not any("raw.githubusercontent.com" in s for s in sources), sources
+    assert all(
+        urlparse(s).hostname != "raw.githubusercontent.com" for s in sources
+    ), sources
     assert (
         "https://cloudcdn.pro/pain001-loader-xlsx/v1/images/demo-0.0.97.gif"
         in sources
