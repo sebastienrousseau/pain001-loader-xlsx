@@ -143,7 +143,11 @@ jobs:
           mypy pain001_loader_xlsx/ scripts/check_api.py \
             scripts/check_complexity.py scripts/check_dependencies.py \
             scripts/check_links.py scripts/check_reproducible.py \
-            scripts/check_suite_consistency.py scripts/release_notes.py
+            scripts/check_suite_consistency.py scripts/release_notes.py \
+            scripts/verify_versions.py
+
+      - name: Verify version sources
+        run: python scripts/verify_versions.py
 
       - name: Non-increasing dependency baseline
         run: python scripts/check_dependencies.py

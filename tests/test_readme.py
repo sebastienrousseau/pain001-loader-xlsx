@@ -147,7 +147,25 @@ def test_every_readme_image_is_an_absolute_url() -> None:
         urlparse(s).hostname != "raw.githubusercontent.com" for s in sources
     ), sources
     assert (
-        "https://cloudcdn.pro/pain001-loader-xlsx/v1/images/demo-0.0.97.gif"
+        "https://cloudcdn.pro/pain001-loader-xlsx/v1/logos/pain001-loader-xlsx.svg"
         in sources
     )
+    assert (
+        "https://cloudcdn.pro/pain001-loader-xlsx/v1/images/demo-0.0.98.gif"
+        in sources
+    )
+    assert "\u2014" not in README
+    assert README.rstrip().endswith(
+        'Copyright &copy; 2026 <a href="https://sebastienrousseau.com/" '
+        'rel="author">Sebastien Rousseau</a>.'
+    )
+    eco = _section("The pain001-loader-xlsx ecosystem")
+    rows = re.findall(r"^\| (?:\*\*)?\[?`?([\w.-]+)`?", eco, re.M)
+    assert len([r for r in rows if r not in {"Component", ":"}]) == 14
+    caps = [
+        line
+        for line in _section("Capabilities at a glance").splitlines()
+        if line.startswith("| ")
+    ]
+    assert len(caps) == 8  # header + separator + 6 concrete capability rows
     assert (ROOT / ".github" / "demo.gif").is_file()

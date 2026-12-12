@@ -1,10 +1,4 @@
 <!-- SPDX-License-Identifier: {{LICENSE_SPDX}} -->
-<!--
-README template. Global rules: see ~/Code/AGENTS.md and ~/Code/REPO-STANDARD.md.
-Releases adhere strictly to https://github.com/sebastienrousseau/passmcp/releases/tag/v0.0.5
-Every image (logo, demo) uses an absolute https URL so it renders on PyPI,
-crates.io, npm and other registries, which do not resolve relative paths.
--->
 
 <p align="center">
   <img src="{{LOGO_URL}}" alt="{{PROJECT_NAME}} logo" width="128" />
