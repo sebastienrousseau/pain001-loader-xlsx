@@ -66,8 +66,7 @@ python -m pip install pain001-loader-xlsx
 ```
 
 > **Latest release: v0.0.98**: released in lockstep with the pain001
-> suite, for Python 3.11+; the loader is unchanged and pre-tag CI keeps
-> `pain001 >= 0.0.97` until core 0.0.98 publishes to PyPI. See [CHANGELOG.md](CHANGELOG.md).
+> suite, for Python 3.11+; requires `pain001 >= 0.0.98`. See [CHANGELOG.md](CHANGELOG.md).
 
 Published packages and development checkouts are distinct. Test unreleased
 changes on this companion's development branches against the matching core
