@@ -135,7 +135,7 @@ jobs:
       # The title is "<project> <version>", never the bare tag: the
       # family's release invariant (no leading v, project name first).
       - name: Create GitHub release
-        uses: softprops/action-gh-release@88b783939ccdbabad21b9a37510aed7fad5f2e60 # v3.0.5
+        uses: softprops/action-gh-release@76df9a0d4636bcedaa4271df5a97749b18adabf5 # v3.0.6
         with:
           name: pain001-loader-xlsx ${{ steps.notes.outputs.version }}
           body_path: release_notes.md
